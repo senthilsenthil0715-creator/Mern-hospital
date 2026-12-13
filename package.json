@@ -1,0 +1,14 @@
+{
+  "name": "smartcare",
+  "private": true,
+  "scripts": {
+    "postinstall": "npm install --prefix server && npm install --include=dev --prefix client",
+    "seed": "npm run seed --prefix server",
+    "dev": "concurrently -k -n api,web -c blue,green \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix client",
+    "start": "npm run build && npm start --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
